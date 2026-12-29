@@ -17,7 +17,8 @@ for rule, passed in checks.items():
 # Also catch things like Password@123
 lower = password.lower()
 base = lower.rstrip("0123456789!@#$%^&*._-")
-is_common = lower in COMMON or base in COMMON
+swaps = str.maketrans("@0$13", "aosie")
+is_common = any(w in COMMON or w.translate(swaps) in COMMON for w in (lower, base))
 
 score = sum(checks.values())
 
